@@ -770,20 +770,12 @@
       "excludeAreas": [1, 40, 75, 103, 109],
       "hide": true
     },
-    // On level 3, hides the listed gem and skull codes (gzv, gly, glb, glg, glr, glw, skl, gzk) outside towns.
+    // On levels 3 and 4, hides flawless gems and skulls outside towns. Perfect gems are never hidden.
     {
-      "comment": "R098 | On level 3, hides the listed gem and skull codes (gzv, gly, glb, glg, glr, glw, skl, gzk)… | hide at L3",
+      "comment": "R098 | Flawless gems and skulls on levels 3 and 4 | hide at L3-4",
       "itemCodes": ["gzv", "gly", "glb", "glg", "glr", "glw", "skl", "gzk"],
       "excludeAreas": [1, 40, 75, 103, 109],
-      "activeInLevels": [3],
-      "hide": true
-    },
-    // On level 4, hides the listed gem and skull codes (gzv, gpv, gly, gpy, glb, gpb, glg, gpg, glr, gpr, glw, gpw, skl, skz, gzk, gpk) outside towns.
-    {
-      "comment": "R099 | On level 4, hides the listed gem and skull codes (gzv, gpv, gly, gpy, glb, gpb, glg, gpg… | hide at L4",
-      "itemCodes": ["gzv", "gpv", "gly", "gpy", "glb", "gpb", "glg", "gpg", "glr", "gpr", "glw", "gpw", "skl", "skz", "gzk", "gpk"],
-      "excludeAreas": [1, 40, 75, 103, 109],
-      "activeInLevels": [4],
+      "activeInLevels": [3, 4],
       "hide": true
     },
     {
