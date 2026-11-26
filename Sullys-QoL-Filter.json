@@ -2396,8 +2396,8 @@
 
     // ---- Gold
     // The $$ name for gold piles.
-    // Any remaining gold pile is renamed to a dim $$ label. Label only.
-    {"comment": "R083 | Any remaining gold pile is renamed to a dim $$ label | name", "itemCodes": ["gld"], "replaceName": "ÿc0$$"}
+    // Any other gold pile (under 500,000: the large ones keep their 500k+ name) is renamed to a dim $$ label. Label only.
+    {"comment": "R083 | Any other gold pile is renamed to a dim $$ label | name", "itemCodes": ["gld"], "itemStats": [{"stat": "gold", "op": "<", "value": 500000}], "replaceName": "ÿc0$$"}
 
   ]
 }
