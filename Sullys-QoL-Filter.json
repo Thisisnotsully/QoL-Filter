@@ -67,6 +67,11 @@
     // ==== Protection
     // Rules that stop later hide rules from hiding an item. They must stay above every hide rule.
 
+    // ---- Chronicle
+    // Set items, uniques and runewords the character has not added to the Chronicle yet are never hidden.
+    // Needs the Chronicle Tracker's chronicle service (the "chronicle" condition): not in the released loot filter yet.
+    {"comment": "R729 | Items missing from your Chronicle are never hidden at any level | show", "chronicle": "missing", "show": true},
+
     // ---- Mythicals
     // Mythical uniques are never hidden at any level.
 
