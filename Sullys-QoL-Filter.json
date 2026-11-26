@@ -1,5 +1,5 @@
 // Sully's QoL Filter 1.0.0 - grouped for the filter editor.
-// Layout: Protection > Drop Announcements > Superior Base Stat Tags > Superior Bases - Specific Stats > Hide by Strictness > Highlights and Labels > Name Shortening.
+// Layout: Protection > Drop Announcements > Superior Bases > Hide by Strictness > Highlights and Labels > Name Shortening.
 // Rules run top to bottom: hide rules stop later rules, so "never hide" rules sit first. Each rule title is "R### | what it does"; the editor shows its levels and actions. R### ids are permanent: a rule keeps its id when rules are added or moved, and a new rule gets the next unused id.
 // volume can be adjusted with "soundVolume": XX below, where XX is a number between 0-100; By default set to 25
 {
@@ -298,8 +298,8 @@
       "droplight": {"color": [255, 215, 0]}
     },
 
-    // ==== Superior Base Stat Tags
-    // Name tags and highlights for good superior bases (skills, summons, resistances, damage per level, gloves). They run before the hide rules because the +All Skills and +Summons Limit rules also add a chat line and sound.
+    // ==== Superior Bases
+    // Good superior bases. The name tag sections label skills, summons, resistances, damage per level and gloves; the +All Skills and +Summons Limit rules also add a chat line and sound. The specific stat sections cover stats only superiors can roll: those items are never hidden, a maximum roll is highlighted at every level and a lower roll at levels 1-3. All of these run before the hide rules.
 
     // ---- Skill bonuses
     // +1 All Skills and +1 Summons Limit bases get a chat line, sound, red border, goldstar icon and beam.
@@ -487,7 +487,7 @@
       "nameSuffix": "ÿc1[+5]"
     },
 
-    // ---- Gloves
+    // ---- Glove tags
     // Name tags for IAS/FCR and pierce gloves.
 
     // Superior gloves of the listed bases with 20 IAS and FCR (the swing2/cast2 affix gives both, equal values). One combined name tag instead of two. Label only.
@@ -507,11 +507,8 @@
       "nameSuffix": {"enUS": "ÿc1-{stat:333}% Enemy Res", "deDE": "ÿc1-{stat:333}% Feind-Res.", "esES": "ÿc1-{stat:333}% Res. enemiga", "frFR": "ÿc1-{stat:333}% Rés. ennemie", "itIT": "ÿc1-{stat:333}% Res. nemica", "koKR": "ÿc1-{stat:333}% 적 저항", "plPL": "ÿc1-{stat:333}% Odp. wroga", "ruRU": "ÿc1-{stat:333}% Сопр. врага", "zhCN": "ÿc1-{stat:333}% 敌抗", "zhTW": "ÿc1-{stat:333}% 敵抗", "esMX": "ÿc1-{stat:333}% Res. enemiga", "jaJP": "ÿc1-{stat:333}% 敵耐性", "ptBR": "ÿc1-{stat:333}% Resist. inimiga"}
     },
 
-    // ==== Superior Bases - Specific Stats
-    // Superior bases with a stat only they can roll, by its value: a maximum roll is never hidden and is highlighted at every level; a lower roll is never hidden and highlighted at levels 1-3. They run before the hide rules.
-
-    // ---- Gloves, belts, boots and helms
-    // Gem effect (gloves), utility potions (belts), total gold and phasing (boots) and rune effect (helms).
+    // ---- Specific stats: gloves, belts, boots and helms
+    // Never hidden; a maximum roll is highlighted at every level, a lower roll at levels 1-3. Gem effect (gloves), utility potions (belts), total gold and phasing (boots) and rune effect (helms).
     // Superior gloves with the maximum gem effect roll (+20%): never hidden, highlighted at every level
     {"comment": "R054 | Superior gloves with the maximum gem effect roll (+20%)", "itemTypes": ["glov"], "quality": "superior", "itemStats": [{"stat": "gem_effect", "op": ">=", "value": 20}], "show": true, "useStyle": "AffixMax", "chatMessage": {"enUS": "ÿc1*ÿc2*ÿc3 ÿc4+20% Gem Effect ÿc1*ÿc2*ÿc3", "deDE": "ÿc1*ÿc2*ÿc3 ÿc4+20% Edelstein-Wirkung ÿc1*ÿc2*ÿc3", "esES": "ÿc1*ÿc2*ÿc3 ÿc4+20% Efecto de gemas ÿc1*ÿc2*ÿc3", "frFR": "ÿc1*ÿc2*ÿc3 ÿc4+20% Effet des gemmes ÿc1*ÿc2*ÿc3", "itIT": "ÿc1*ÿc2*ÿc3 ÿc4+20% Effetto gemme ÿc1*ÿc2*ÿc3", "koKR": "ÿc1*ÿc2*ÿc3 ÿc4+20% 보석 효과 ÿc1*ÿc2*ÿc3", "plPL": "ÿc1*ÿc2*ÿc3 ÿc4+20% Efekt klejnotów ÿc1*ÿc2*ÿc3", "ruRU": "ÿc1*ÿc2*ÿc3 ÿc4+20% Эффект самоцветов ÿc1*ÿc2*ÿc3", "zhCN": "ÿc1*ÿc2*ÿc3 ÿc4+20% 宝石效果 ÿc1*ÿc2*ÿc3", "zhTW": "ÿc1*ÿc2*ÿc3 ÿc4+20% 寶石效果 ÿc1*ÿc2*ÿc3", "esMX": "ÿc1*ÿc2*ÿc3 ÿc4+20% Efecto de gemas ÿc1*ÿc2*ÿc3", "jaJP": "ÿc1*ÿc2*ÿc3 ÿc4+20% 宝石効果 ÿc1*ÿc2*ÿc3", "ptBR": "ÿc1*ÿc2*ÿc3 ÿc4+20% Efeito de gemas ÿc1*ÿc2*ÿc3"}, "nameSuffix": {"enUS": "ÿc1[+{stat:1022}% Gem Effect]", "deDE": "ÿc1[+{stat:1022}% Edelstein-Wirkung]", "esES": "ÿc1[+{stat:1022}% Efecto de gemas]", "frFR": "ÿc1[+{stat:1022}% Effet des gemmes]", "itIT": "ÿc1[+{stat:1022}% Effetto gemme]", "koKR": "ÿc1[+{stat:1022}% 보석 효과]", "plPL": "ÿc1[+{stat:1022}% Efekt klejnotów]", "ruRU": "ÿc1[+{stat:1022}% Эффект самоцветов]", "zhCN": "ÿc1[+{stat:1022}% 宝石效果]", "zhTW": "ÿc1[+{stat:1022}% 寶石效果]", "esMX": "ÿc1[+{stat:1022}% Efecto de gemas]", "jaJP": "ÿc1[+{stat:1022}% 宝石効果]", "ptBR": "ÿc1[+{stat:1022}% Efeito de gemas]"}},
     // Superior gloves with a lower gem effect roll (below +20%): never hidden and highlighted at levels 1-3
@@ -531,8 +528,8 @@
     // Superior boots with Phasing (always the maximum roll): never hidden, highlighted at every level
     {"comment": "R062 | Superior boots with Phasing (always the maximum roll)", "itemTypes": ["boot"], "quality": "superior", "itemStats": [{"stat": "phasing", "op": ">=", "value": 1}], "show": true, "useStyle": "AffixMax", "chatMessage": {"enUS": "ÿc1*ÿc2*ÿc3 ÿc4Phasing ÿc1*ÿc2*ÿc3", "deDE": "ÿc1*ÿc2*ÿc3 ÿc4Durchgleiten ÿc1*ÿc2*ÿc3", "esES": "ÿc1*ÿc2*ÿc3 ÿc4Fase ÿc1*ÿc2*ÿc3", "frFR": "ÿc1*ÿc2*ÿc3 ÿc4Phasage ÿc1*ÿc2*ÿc3", "itIT": "ÿc1*ÿc2*ÿc3 ÿc4Phasing ÿc1*ÿc2*ÿc3", "koKR": "ÿc1*ÿc2*ÿc3 ÿc4위상 ÿc1*ÿc2*ÿc3", "plPL": "ÿc1*ÿc2*ÿc3 ÿc4Przenikanie ÿc1*ÿc2*ÿc3", "ruRU": "ÿc1*ÿc2*ÿc3 ÿc4Фазирование ÿc1*ÿc2*ÿc3", "zhCN": "ÿc1*ÿc2*ÿc3 ÿc4相位 ÿc1*ÿc2*ÿc3", "zhTW": "ÿc1*ÿc2*ÿc3 ÿc4相位 ÿc1*ÿc2*ÿc3", "esMX": "ÿc1*ÿc2*ÿc3 ÿc4Fase ÿc1*ÿc2*ÿc3", "jaJP": "ÿc1*ÿc2*ÿc3 ÿc4フェイジング ÿc1*ÿc2*ÿc3", "ptBR": "ÿc1*ÿc2*ÿc3 ÿc4Fase ÿc1*ÿc2*ÿc3"}},
 
-    // ---- Missile weapons, crossbows and helms
-    // Projectile speed (missile weapons), maximum crossbow bolts, total crossbow damage and reload speed limit (crossbows) and maximum curses (helms).
+    // ---- Specific stats: missile weapons, crossbows and helms
+    // Never hidden; a maximum roll is highlighted at every level, a lower roll at levels 1-3. Projectile speed (missile weapons), maximum crossbow bolts, total crossbow damage and reload speed limit (crossbows) and maximum curses (helms).
 
     // Superior missile weapons with the maximum projectile speed roll (+25%): never hidden, highlighted at every level
     {"comment": "R063 | Superior missile weapons with the maximum projectile speed roll (+25%)", "itemTypes": ["miss"], "quality": "superior", "itemStats": [{"stat": "projectilespeed", "op": ">=", "value": 25}], "show": true, "useStyle": "AffixMax", "chatMessage": {"enUS": "ÿc1*ÿc2*ÿc3 ÿc4+25% Projectile Speed ÿc1*ÿc2*ÿc3", "deDE": "ÿc1*ÿc2*ÿc3 ÿc4+25% Projektilgeschwindigkeit ÿc1*ÿc2*ÿc3", "esES": "ÿc1*ÿc2*ÿc3 ÿc4+25% de velocidad de proyectiles ÿc1*ÿc2*ÿc3", "frFR": "ÿc1*ÿc2*ÿc3 ÿc4+25% de vitesse des projectiles ÿc1*ÿc2*ÿc3", "itIT": "ÿc1*ÿc2*ÿc3 ÿc4+25% velocità dei proiettili ÿc1*ÿc2*ÿc3", "koKR": "ÿc1*ÿc2*ÿc3 ÿc4+25% 투사체 속도 ÿc1*ÿc2*ÿc3", "plPL": "ÿc1*ÿc2*ÿc3 ÿc4+25% prędkości pocisków ÿc1*ÿc2*ÿc3", "ruRU": "ÿc1*ÿc2*ÿc3 ÿc4+25% к скорости снарядов ÿc1*ÿc2*ÿc3", "zhCN": "ÿc1*ÿc2*ÿc3 ÿc4+25% 投射物速度 ÿc1*ÿc2*ÿc3", "zhTW": "ÿc1*ÿc2*ÿc3 ÿc4+25% 投射物速度 ÿc1*ÿc2*ÿc3", "esMX": "ÿc1*ÿc2*ÿc3 ÿc4+25% de velocidad de proyectiles ÿc1*ÿc2*ÿc3", "jaJP": "ÿc1*ÿc2*ÿc3 ÿc4+25% 投射物速度 ÿc1*ÿc2*ÿc3", "ptBR": "ÿc1*ÿc2*ÿc3 ÿc4+25% de velocidade dos projéteis ÿc1*ÿc2*ÿc3"}, "nameSuffix": {"enUS": "ÿc1[+{stat:516}% Projectile Speed]", "deDE": "ÿc1[+{stat:516}% Projektilgeschwindigkeit]", "esES": "ÿc1[+{stat:516}% de velocidad de proyectiles]", "frFR": "ÿc1[+{stat:516}% de vitesse des projectiles]", "itIT": "ÿc1[+{stat:516}% velocità dei proiettili]", "koKR": "ÿc1[+{stat:516}% 투사체 속도]", "plPL": "ÿc1[+{stat:516}% prędkości pocisków]", "ruRU": "ÿc1[+{stat:516}% к скорости снарядов]", "zhCN": "ÿc1[+{stat:516}% 投射物速度]", "zhTW": "ÿc1[+{stat:516}% 投射物速度]", "esMX": "ÿc1[+{stat:516}% de velocidad de proyectiles]", "jaJP": "ÿc1[+{stat:516}% 投射物速度]", "ptBR": "ÿc1[+{stat:516}% de velocidade dos projéteis]"}},
