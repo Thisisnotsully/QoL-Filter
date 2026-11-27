@@ -7,7 +7,7 @@
   "title": "Sully's QoL Filter",
   "author": "Sully",
   "version": "1.0.0",
-  "description": "Sully's ESR QoL filter (0.9.4) - PoE themed filter with language localizations, beams, full ESR item coverage and strictness-scaled gold/potion filtering",
+  "description": "Sully's ESR QoL filter (1.0.0) - PoE themed filter with language localizations, beams, full ESR item coverage and strictness-scaled gold/potion filtering",
   "updateUrl": "https://raw.githubusercontent.com/Thisisnotsully/QoL-Filter/refs/heads/main/Sullys-QoL-Filter.json",
   "filterLevels": [
     {"id": 1, "name": {"enUS": "Leveling", "deDE": "Leveln", "esES": "Subir de nivel", "frFR": "Montée de niveau", "itIT": "Livellamento", "koKR": "레벨링", "plPL": "Levelowanie", "ruRU": "Прокачка", "zhCN": "升级", "zhTW": "升級", "esMX": "Subir de nivel", "jaJP": "レベリング", "ptBR": "Nivelamento"}},
@@ -555,9 +555,10 @@
     // Small gold piles are hidden, with the size growing as your character level rises and the strictness goes up.
 
     {
-      "comment": "R071 | Gold piles of 1 gold or less are hidden at every level, everywhere",
+      "comment": "R071 | Gold piles of 1 gold or less are hidden outside towns",
       "itemCodes": ["gld"],
       "itemStats": [{"stat": "gold", "op": "<=", "value": 1}],
+      "excludeAreas": [1, 40, 75, 103, 109],
       "hide": true
     },
     {
@@ -757,8 +758,9 @@
     // Hides low-value items (vps, yps, gpm, opm, wms, tbk, ibk, tsc, isc) outside towns at every level.
     {"comment": "R095 | Hides low-value items (vps, yps, gpm, opm, wms, tbk, ibk, tsc, isc) outside towns at every…", "itemCodes": ["vps", "yps", "gpm", "opm", "wms", "tbk", "ibk", "tsc", "isc"], "excludeAreas": [1, 40, 75, 103, 109], "hide": true},
     {
-      "comment": "R096 | Hides the Ancient Scrolls (01b-50b)",
+      "comment": "R096 | Hides the Ancient Scrolls (01b-50b) outside towns",
       "itemCodes": ["01b","02b","03b","04b","05b","06b","07b","08b","09b","10b","11b","12b","13b","14b","15b","16b","17b","18b","19b","20b","21b","22b","23b","24b","25b","26b","27b","28b","29b","30b","31b","32b","33b","34b","35b","36b","37b","38b","39b","40b","41b","42b","43b","44b","45b","46b","47b","48b","49b","50b"],
+      "excludeAreas": [1, 40, 75, 103, 109],
       "activeInLevels": [4],
       "hide": true
     },
@@ -1168,7 +1170,7 @@
     // Maps, Ancient Decipherers and Rvs.
 
     {"comment": "R132 | Hides small rejuvenation potions (rvs) outside towns", "itemCodes": ["rvs"], "excludeAreas": [1, 40, 75, 103, 109], "activeInLevels": [3, 4], "hide": true},
-    {"comment": "R133 | Hides the tier 1 maps (z01-z04) everywhere", "itemCodes": ["z01", "z02", "z03", "z04"], "activeInLevels": [4], "hide": true},
+    {"comment": "R133 | Hides the tier 1 maps (z01-z04) outside towns", "itemCodes": ["z01", "z02", "z03", "z04"], "excludeAreas": [1, 40, 75, 103, 109], "activeInLevels": [4], "hide": true},
     {"comment": "R134 | Hides ddd (Ancient Decipherer) outside towns", "itemCodes": ["ddd"], "excludeAreas": [1, 40, 75, 103, 109], "activeInLevels": [4], "hide": true},
 
     // ==== Highlights and Labels
