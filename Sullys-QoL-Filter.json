@@ -1,13 +1,13 @@
-// Sully's QoL Filter 0.9.9 - grouped for the filter editor.
-// Layout: Protection > Drop Announcements > Superior Bases > Hide by Strictness > Highlights and Labels > Name Shortening.
+// Sully's QoL Filter 0.9.10 - grouped for the filter editor.
+// Layout: Label Background > Protection > Drop Announcements > Superior Bases > Hide by Strictness > Highlights and Labels > Name Shortening.
 // Rules run top to bottom: hide rules stop later rules, so "never hide" rules sit first. Each rule title is "R### | what it does"; the editor shows its levels and actions. R### ids are permanent: a rule keeps its id when rules are added or moved, and a new rule gets the next unused id.
 // volume can be adjusted with "soundVolume": XX below, where XX is a number between 0-100; By default set to 25
 {
   "formatVersion": 1,
   "title": "Sully's QoL Filter",
   "author": "Sully",
-  "version": "0.9.9",
-  "description": "Sully's ESR QoL filter (0.9.9) - PoE themed filter with language localizations, beams, full ESR item coverage and strictness-scaled gold/potion filtering",
+  "version": "0.9.10",
+  "description": "Sully's ESR QoL filter (0.9.10) - PoE themed filter with language localizations, beams, full ESR item coverage and strictness-scaled gold/potion filtering",
   "updateUrl": "https://raw.githubusercontent.com/Thisisnotsully/QoL-Filter/refs/heads/main/Sullys-QoL-Filter.json",
   "filterLevels": [
     {"id": 1, "name": {"enUS": "Leveling", "deDE": "Leveln", "esES": "Subir de nivel", "frFR": "Montée de niveau", "itIT": "Livellamento", "koKR": "레벨링", "plPL": "Levelowanie", "ruRU": "Прокачка", "zhCN": "升级", "zhTW": "升級", "esMX": "Subir de nivel", "jaJP": "レベリング", "ptBR": "Nivelamento"}},
@@ -64,6 +64,12 @@
     "TemperedLabel": {"labelBorder": {"color": [0, 160, 60, 255], "width": 1}}
   },
   "rules": [
+    // ==== Label Background
+    // Every label gets the game's usual dark background (black at 60%). Near the character the game draws labels on a pale grey box
+    // (the controller's pickup highlight), where white and grey names are hard to read; this keeps them dark. Later rules' own backgrounds still win,
+    // and the label under the cursor keeps the game's hover colour. It neither shows nor hides anything.
+    {"comment": "R787 | Every label gets the game's usual dark background, also near the character", "labelBackground": [0, 0, 0, 153]},
+
     // ==== Protection
     // Rules that stop later hide rules from hiding an item. They must stay above every hide rule.
 
